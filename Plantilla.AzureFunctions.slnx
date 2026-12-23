@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Plantilla.AzureFunctions/Plantilla.AzureFunctions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Plantilla.AzureFunctions.Tests/Plantilla.AzureFunctions.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>

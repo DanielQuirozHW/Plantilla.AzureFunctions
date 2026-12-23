@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Humanware",
+  "classifications": [ "Cloud", "Azure Functions", "Dataverse" ],
+  "identity": "Humanware.Plantilla.AzureFunctions",
+  "name": "Humanware - Azure Functions para Dataverse (.NET 10 isolated)",
+  "description": "Function App .NET 10 (isolated worker) con disparadores de Service Bus, Timer y HTTP, acceso a Dataverse con ServiceClient y credenciales centralizadas en SQL.",
+  "shortName": "hw-func",
+  "sourceName": "Plantilla.AzureFunctions",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            ".git/**",
+            ".vs/**",
+            "**/bin/**",
+            "**/obj/**",
+            "**/local.settings.json",
+            "**/*.user",
+            "TestResults/**"
+          ]
+        }
+      ]
+    }
+  ]
+}

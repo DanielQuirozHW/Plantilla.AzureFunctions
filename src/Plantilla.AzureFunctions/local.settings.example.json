@@ -1,0 +1,20 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    "ServiceBus__fullyQualifiedNamespace": "<namespace>.servicebus.windows.net",
+    "Mensajes__Cola": "dataverse-eventos",
+
+    "Programacion__TareaDiaria": "0 0 11 * * *",
+    "Programacion__Clientes": "",
+
+    "Credenciales__ConnectionString": "Server=tcp:<servidor>.database.windows.net,1433;Database=<base>;Authentication=Active Directory Default;Encrypt=True;",
+    "Credenciales__Tabla": "dbo.Credenciales",
+    "Credenciales__CacheSegundos": "300",
+    "Credenciales__ClientePorDefecto": "",
+
+    "ENCRYPTION_MASTER_KEY": ""
+  }
+}

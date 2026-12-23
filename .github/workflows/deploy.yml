@@ -1,0 +1,75 @@
+# Publica la Function App en Azure. NO HACE NADA hasta que se configure (ver README, "Publicar con GitHub Actions").
+#
+#   - Test: se publica solo al hacer push a main.
+#   - Prod: SOLO a mano (Actions > Deploy > Run workflow > ambiente: prod), y solo desde main.
+#
+# Si falta cualquier variable, el job queda "skipped": no falla, no publica y no gasta minutos.
+# Para apagarlo del todo: variable DEPLOY_HABILITADO distinta de 'true', o "Disable workflow" en GitHub.
+#
+# Autenticación con Azure por OIDC (federated credential): no se guarda ningún secreto ni publish profile.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: 'Ambiente'
+        type: choice
+        options: [test, prod]
+        default: test
+
+permissions:
+  contents: read
+  id-token: write # para el login OIDC con Azure
+
+concurrency:
+  group: deploy-${{ inputs.ambiente || 'test' }}
+  cancel-in-progress: false
+
+env:
+  PROYECTO: src/Plantilla.AzureFunctions/Plantilla.AzureFunctions.csproj
+
+jobs:
+  deploy:
+    if: >-
+      vars.DEPLOY_HABILITADO == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (
+        ((github.event_name == 'push' || inputs.ambiente == 'test') && vars.AZURE_FUNCTIONAPP_TEST != '') ||
+        (github.event_name == 'workflow_dispatch' && inputs.ambiente == 'prod' && vars.AZURE_FUNCTIONAPP_PROD != '')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AMBIENTE: ${{ inputs.ambiente || 'test' }}
+      APP: ${{ inputs.ambiente == 'prod' && vars.AZURE_FUNCTIONAPP_PROD || vars.AZURE_FUNCTIONAPP_TEST }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Tests (no se publica nada que no pase los tests)
+        run: dotnet test --configuration Release
+
+      - name: Publicar
+        run: dotnet publish "$PROYECTO" --configuration Release --output ./publicacion
+
+      - name: Login en Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy a ${{ env.AMBIENTE }} (${{ env.APP }})
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ env.APP }}
+          package: ./publicacion
+          # Solo para Flex Consumption: poner la variable AZURE_FUNCTIONAPP_SKU = flexconsumption.
+          sku: ${{ vars.AZURE_FUNCTIONAPP_SKU }}

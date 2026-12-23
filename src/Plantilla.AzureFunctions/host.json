@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "functionTimeout": "02:00:00",
+  "logging": {
+    "logLevel": {
+      "default": "Information",
+      "Host.Results": "Information",
+      "Function": "Information",
+      "Host.Aggregator": "Warning",
+      "Microsoft.PowerPlatform.Dataverse.Client": "Warning"
+    },
+    "applicationInsights": {
+      "samplingSettings": {
+        "isEnabled": true,
+        "excludedTypes": "Request;Exception"
+      },
+      "enableLiveMetricsFilters": true
+    }
+  },
+  "extensions": {
+    "serviceBus": {
+      "prefetchCount": 0,
+      "maxConcurrentCalls": 4,
+      "maxAutoLockRenewalDuration": "02:00:00"
+    }
+  }
+}
